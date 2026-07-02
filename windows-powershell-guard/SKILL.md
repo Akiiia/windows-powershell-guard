@@ -22,6 +22,7 @@ B. Command with quoting / regex / JSON / Chinese / variables / special paths
 - Put complex values in variables.
 - Avoid Bash-style escaping.
 - Prefer `-LiteralPath` for file paths.
+- 当 PowerShell here-string 或多行文本通过 `ssh` stdin 发送给 Linux `sh` / `bash` 时，把 CRLF 与远端 shell 引号视为命令边界问题。
 - Read `references/quoting.md`, `references/rg.md`, or `references/encoding.md` when needed.
 
 C. Multi-step command / loop / logs / file edits / exit-code handling
@@ -57,7 +58,7 @@ D. Destructive / network / dependency / system / Git high-risk operation through
 ## Reference routing
 
 - PowerShell quoting, `$variable`, nested `-Command`: read `references/quoting.md`.
-- UTF-8, Chinese files, garbled text, BOM: read `references/encoding.md`.
+- UTF-8、中文文件、乱码、BOM、PowerShell stdin 到 Linux shell 的换行问题：读取 `references/encoding.md`。
 - `rg` search, complex regex, exit codes `0` / `1` / `2`: read `references/rg.md`.
 - Multi-step scripts, temporary `.ps1`, strict script template: read `references/temporary-ps1.md`.
 - External command return codes, `$LASTEXITCODE`, `$PSNativeCommandUseErrorActionPreference`: read `references/exit-codes.md`.

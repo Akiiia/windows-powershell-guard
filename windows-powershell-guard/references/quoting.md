@@ -18,3 +18,22 @@ Explicit PowerShell 7 invocation:
 ```powershell
 & 'C:\Program Files\PowerShell\7\pwsh.exe' -NoLogo -NoProfile -NonInteractive -Command '$ErrorActionPreference="Stop"; $pattern="audible|Audible|sound_prob|pred_sound_prob"; rg -n $pattern models configs docs'
 ```
+
+## SSH 远端命令引号
+
+- 对于 `ssh host 'remote command'`，PowerShell 会先解析本地参数，远端登录 shell 随后再解析一次命令字符串。
+- 如果远端命令需要基本原样传递，使用 PowerShell 单引号包住远端命令。
+- 如果要在 PowerShell 单引号字符串内部包含一个字面量单引号，把它写成两个单引号。
+- 示例：
+
+```powershell
+$remote | ssh -i $key "root@$hostaddr" 'tr -d ''\015'' | sh -s'
+```
+
+远端 shell 实际收到：
+
+```sh
+tr -d '\015' | sh -s
+```
+
+- 对包含 `$target`、`$_` 或其他必须在 Linux 端展开的变量的远端 shell 脚本，使用 PowerShell 单引号 here-string。
