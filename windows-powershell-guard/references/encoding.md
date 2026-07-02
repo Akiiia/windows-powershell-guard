@@ -1,11 +1,11 @@
-# Encoding
+# 编码
 
-- Create and modify text files as UTF-8 without BOM.
-- In PowerShell 7, use `-Encoding UTF8` for cmdlets that accept an encoding parameter.
-- Explicitly specify encoding when reading or writing Chinese text files.
-- If Chinese display looks wrong, first check terminal encoding, font, external program output encoding, and actual file encoding.
-- Do not replace source Chinese with `?`, pinyin, or Unicode escapes just because terminal output is garbled.
-- When exact no-BOM output matters, prefer `.NET` APIs or tools that explicitly write UTF-8 without BOM.
+- 新增和修改文本文件统一使用 UTF-8 无 BOM。
+- 在 PowerShell 7 中，支持 `-Encoding` 的 cmdlet 使用 `-Encoding UTF8`。
+- 读取或写入中文文本文件时显式指定编码。
+- 如果中文显示异常，先检查终端编码、字体、外部程序输出编码和文件实际编码。
+- 不要因为终端输出乱码，就把源码中文替换成 `?`、拼音或 Unicode 转义。
+- 需要精确写出无 BOM 内容时，优先使用 `.NET` API 或明确支持 UTF-8 无 BOM 的工具。
 
 ```python
 from pathlib import Path
@@ -40,6 +40,6 @@ $remoteLf = ($remote -replace "`r`n?", "`n").TrimEnd("`r", "`n") + "`n"
 $remoteLf | ssh -i $key "root@$hostaddr" sh -s
 ```
 
-这仍然可能让远端收到尾部 CR，因为 PowerShell native pipeline 在写出字符串对象时可能追加自己的平台换行。
+这仍然可能让远端收到尾部 CR，因为 PowerShell native 管道在写出字符串对象时可能追加自己的平台换行。
 
 如果需要严格控制字节，写入 UTF-8 无 BOM、LF-only 的临时脚本文件，再从文件按字节流发送，或把文件传到远端后执行。

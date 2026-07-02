@@ -1,6 +1,6 @@
 # PowerShell 管道
 
-- `foreach ($x in ...) { ... }` 是 PowerShell 语言语句，不是可以直接接管道的 pipeline command。
+- `foreach ($x in ...) { ... }` 是 PowerShell 语言语句，不是可以直接接管道的 pipeline 命令。
 - 不要把控制流语句的闭合 `}` 直接接到 `|`：
 
 ```powershell

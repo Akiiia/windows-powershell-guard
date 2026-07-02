@@ -61,4 +61,4 @@ Copy-Item -LiteralPath '.\windows-powershell-guard' `
 
 ## 说明
 
-该 skill 是 instruction-only skill，不包含可执行脚本。
+该 skill 是纯指令型 skill，不包含可执行脚本。
