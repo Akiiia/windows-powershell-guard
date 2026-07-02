@@ -28,6 +28,7 @@ B. Command with quoting / regex / JSON / Chinese / variables / special paths
 C. Multi-step command / loop / logs / file edits / exit-code handling
 - Prefer a temporary UTF-8 no-BOM `.ps1`.
 - Start scripts with the standard strict template.
+- 当命令涉及 PowerShell 管道、`foreach` / `if` / `switch` / `try` 等控制流语句接管道、对象收集或格式化输出时，读取 `references/pipeline.md`。
 - Read `references/temporary-ps1.md`, `references/exit-codes.md`, or `references/logging.md` when needed.
 
 D. Destructive / network / dependency / system / Git high-risk operation through CLI
@@ -60,6 +61,7 @@ D. Destructive / network / dependency / system / Git high-risk operation through
 - PowerShell quoting, `$variable`, nested `-Command`: read `references/quoting.md`.
 - UTF-8、中文文件、乱码、BOM、PowerShell stdin 到 Linux shell 的换行问题：读取 `references/encoding.md`。
 - `rg` search, complex regex, exit codes `0` / `1` / `2`: read `references/rg.md`.
+- PowerShell 管道、控制流语句、对象流、`foreach` / `ForEach-Object` 差异：读取 `references/pipeline.md`。
 - Multi-step scripts, temporary `.ps1`, strict script template: read `references/temporary-ps1.md`.
 - External command return codes, `$LASTEXITCODE`, `$PSNativeCommandUseErrorActionPreference`: read `references/exit-codes.md`.
 - `npm` / `pnpm` / `yarn` `.cmd` shims, `cmd` / `bat` parameter passing, Windows native commands: read `references/native-windows-cli.md`.
