@@ -1,27 +1,27 @@
-# Destructive Operations
+# 破坏性操作
 
-High-risk operations include:
+高风险操作包括：
 
 - `Remove-Item -Recurse -Force`
-- Overwriting files
-- Bulk moves
-- Bulk deletes
+- 覆盖文件
+- 批量移动
+- 批量删除
 - `git reset --hard`
 - `git clean -fdx`
 - `git push --force`
-- Branch deletion
-- System environment variable changes
-- Registry changes
-- System `PATH` changes
-- Network dependency installation
+- 删除分支
+- 修改系统环境变量
+- 修改注册表
+- 修改系统 `PATH`
+- 联网安装依赖
 
-Rules:
+规则：
 
-- List target paths before deleting.
-- State target paths before overwriting.
-- Do not modify files outside the workspace unless the user explicitly requested it and permissions allow it.
-- Do not bypass Codex sandbox, approval, workspace, or network limits.
-- If a network operation fails, consider network permission limits before blaming code.
-- Do not install global dependencies unless explicitly requested.
-- Do not perform system-level changes without explicit user intent and required approval.
-- Before recursive delete or move on Windows, resolve absolute paths and verify they stay inside the intended directory.
+- 删除前先列出目标路径。
+- 覆盖前说明目标路径。
+- 不修改 workspace 外文件，除非用户明确要求且权限允许。
+- 不绕过 Codex sandbox、approval、workspace 或 network 限制。
+- 联网操作失败时，先考虑网络权限限制，不要直接误判为代码错误。
+- 不安装全局依赖，除非用户明确要求。
+- 不擅自执行系统级修改。
+- 在 Windows 上递归删除或移动前，解析绝对路径，并确认目标仍在预期目录内。

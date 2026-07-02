@@ -1,11 +1,11 @@
-# Logging
+# 日志
 
-- For large output, write logs first, then read key snippets.
-- Use `Tee-Object` or `Out-File -Encoding UTF8` when capturing text.
-- Use `Get-Content -Tail` to inspect log endings.
-- Do not write secrets into logs.
-- Do not casually use `>` to overwrite important files.
-- When merging stdout and stderr, remember PowerShell has multiple streams; native command `2>&1` merges stderr into the success stream for pipeline capture.
+- 大输出先写入日志，再读取关键片段。
+- 捕获文本时使用 `Tee-Object` 或 `Out-File -Encoding UTF8`。
+- 查看日志尾部时使用 `Get-Content -Tail`。
+- 不把 secrets 写入日志。
+- 不随意用 `>` 覆盖重要文件。
+- 合并 stdout 和 stderr 时注意 PowerShell 的多流模型；native 命令的 `2>&1` 会把 stderr 合并到成功流，方便 pipeline 捕获。
 
 ```powershell
 $log = Join-Path $env:TEMP "codex-command.log"

@@ -1,4 +1,4 @@
-# Global Codex Rules
+# 全局 Codex 规则
 
 * 默认使用简体中文回复，除非用户明确要求英文。
 * Codex 执行命令时优先使用 PowerShell 7；不要默认使用 `cmd.exe`、Windows PowerShell 5.1、Git Bash 或 WSL。

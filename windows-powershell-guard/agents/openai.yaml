@@ -1,6 +1,6 @@
 interface:
-  display_name: "Windows PowerShell Guard"
-  short_description: "PowerShell 7 command execution, quoting, UTF-8 Chinese file IO, rg, temporary ps1 scripts, exit codes, logs, and safe Windows CLI practices."
+  display_name: "Windows PowerShell 防护"
+  short_description: "PowerShell 7 命令、引号、UTF-8、rg、ps1、退出码和日志防护。"
 
 policy:
   allow_implicit_invocation: true
