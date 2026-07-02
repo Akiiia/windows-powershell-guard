@@ -36,6 +36,16 @@ Copy-Item -LiteralPath '.\windows-powershell-guard' `
 
 然后重启 Codex，或开启新线程，让 Codex 重新发现该 skill。
 
+## 配置自定义指令
+
+将仓库根目录 `AGENTS.md` 的内容填入 Codex 的：
+
+```text
+设置 > 个性化 > 自定义指令
+```
+
+这部分规则负责告诉 Codex：在处理 Windows / PowerShell / CLI / UTF-8 中文文件 / Git 高风险操作等任务时，自动使用 `windows-powershell-guard` skill。
+
 ## 适用场景
 
 适用于以下任务：
