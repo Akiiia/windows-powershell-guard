@@ -17,8 +17,9 @@
 当任务涉及以下任一情况时，必须自动使用 `windows-powershell-guard` skill，不需要用户显式提醒：
 
 * 构造、执行、修改或解释 Windows / PowerShell 命令；
-* 使用 `pwsh.exe`、`rg`、`git`、`npm`、`pnpm`、`python`、`curl` 等 CLI；
+* 使用 `pwsh.exe`、`rg`、`git`、`ssh`、`npm`、`pnpm`、`python`、`curl` 等 CLI；
 * 命令包含复杂引号、`$变量`、正则、JSON、YAML、TOML、中文路径、空格路径；
+* 通过 PowerShell 管道、here-string 或 stdin 向 SSH / Linux shell 发送命令或脚本；
 * 读取、写入或修改包含中文的文件；
 * 生成、修改或执行 `.ps1` 脚本；
 * 判断外部命令退出码；
