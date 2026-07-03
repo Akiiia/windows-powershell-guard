@@ -23,6 +23,7 @@ rg -n $pattern models configs docs
 
 - 对于 `ssh host 'remote command'`，PowerShell 会先解析本地参数，远端登录 shell 随后再解析一次命令字符串。
 - 如果远端命令需要基本原样传递，使用 PowerShell 单引号包住远端命令。
+- 不要把复杂远端脚本塞进 `ssh host bash -lc $cmd`。这种写法很容易让 `$cmd` 在 PowerShell、SSH 和远端 shell 之间被拆成多个参数；复杂脚本读取 `references/ssh-linux.md` 并改用 stdin。
 - 如果要在 PowerShell 单引号字符串内部包含一个字面量单引号，把它写成两个单引号。
 - 示例：
 

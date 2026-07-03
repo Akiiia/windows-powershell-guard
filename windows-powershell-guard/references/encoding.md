@@ -19,6 +19,8 @@ p.write_text(text, encoding="utf-8")
 
 当把 PowerShell here-string 或多行字符串通过管道传给 `ssh ... sh -s` 时，PowerShell 是把文本对象写给 native 进程，而不是传递一段已经规范化的字节流。即使字符串主体大多是 LF，PowerShell 也可能在对象末尾追加 Windows 风格换行。Linux shell 最终可能收到 `done\r` 或 `fi\r`，而不是真正的 `done` 或 `fi`。
 
+如果任务涉及复杂远端 Bash、多个 `for` / `if` / `case` 块、`curl -w` 长格式串、端口切换或多主机测试，先读取 `references/ssh-linux.md`，不要只按编码问题处理。
+
 典型症状：
 
 - `sh: syntax error: unexpected end of file (expecting "done")`

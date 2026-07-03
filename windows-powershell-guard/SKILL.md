@@ -1,13 +1,13 @@
 ---
 name: windows-powershell-guard
-description: 自动用于 Windows 原生 PowerShell 7 命令执行、pwsh.exe、shell 命令、rg 正则搜索、git/npm/pnpm/python/curl/ssh CLI 使用、UTF-8 中文文件 IO、空格或特殊字符路径、引号、$variable 展开、临时 .ps1 脚本、外部命令退出码、日志、破坏性文件操作、依赖安装，或任何需要 Codex 构造、运行、调试、解释 Windows PowerShell 命令的任务。不要用于不涉及命令构造或文件操作的纯概念回答。
+description: 自动用于 Windows 原生 PowerShell 7 命令执行、pwsh.exe、shell 命令、rg 正则搜索、git/npm/pnpm/python/curl/ssh CLI 使用、PowerShell 通过 SSH stdin/here-string 向 Linux sh/bash 传脚本、UTF-8 中文文件 IO、空格或特殊字符路径、引号、$variable 展开、临时 .ps1 脚本、外部命令退出码、日志、破坏性文件操作、依赖安装，或任何需要 Codex 构造、运行、调试、解释 Windows PowerShell 命令的任务。不要用于不涉及命令构造或文件操作的纯概念回答。
 ---
 
 # Windows PowerShell 防护
 
 ## 目标
 
-使用该 skill 提升 Windows 原生环境与 PowerShell 7 命令执行的可靠性，并明确安全边界。覆盖 PowerShell 引号与变量展开、UTF-8 与中文文件、`rg` 搜索、临时 `.ps1` 脚本、外部命令退出码、`.cmd` / `.bat` / Node 工具链 shim、日志与大输出，以及删除、覆盖、移动、Git、联网、依赖安装和系统级操作等高风险场景。
+使用该 skill 提升 Windows 原生环境与 PowerShell 7 命令执行的可靠性，并明确安全边界。覆盖 PowerShell 引号与变量展开、PowerShell 通过 SSH 向 Linux shell 传脚本、UTF-8 与中文文件、`rg` 搜索、临时 `.ps1` 脚本、外部命令退出码、`.cmd` / `.bat` / Node 工具链 shim、日志与大输出，以及删除、覆盖、移动、Git、联网、依赖安装和系统级操作等高风险场景。
 
 ## 第一步：先分类任务
 
@@ -23,12 +23,13 @@ B. 包含引号 / regex / JSON / 中文 / 变量 / 特殊路径的命令
 - 避免 Bash 风格转义。
 - 文件路径优先使用 `-LiteralPath`。
 - 当 PowerShell here-string 或多行文本通过 `ssh` stdin 发送给 Linux `sh` / `bash` 时，把 CRLF 与远端 shell 引号视为命令边界问题。
-- 必要时读取 `references/quoting.md`、`references/rg.md` 或 `references/encoding.md`。
+- 必要时读取 `references/quoting.md`、`references/rg.md`、`references/encoding.md` 或 `references/ssh-linux.md`。
 
 C. 多步骤命令 / 循环 / 日志 / 文件编辑 / 退出码处理
 - 优先写临时 UTF-8 无 BOM `.ps1`。
 - 脚本开头使用标准严格模板。
 - 当命令涉及 PowerShell 管道、`foreach` / `if` / `switch` / `try` 等控制流语句接管道、对象收集或格式化输出时，读取 `references/pipeline.md`。
+- 当多步骤逻辑要通过 SSH 在 Linux `sh` / `bash` 执行时，优先读取 `references/ssh-linux.md`，并可套用 `templates/ssh-bash-stdin.ps1`。
 - 必要时读取 `references/temporary-ps1.md`、`references/exit-codes.md` 或 `references/logging.md`。
 
 D. 通过 CLI 执行破坏性 / 联网 / 依赖 / 系统级 / Git 高风险操作
@@ -60,6 +61,7 @@ D. 通过 CLI 执行破坏性 / 联网 / 依赖 / 系统级 / Git 高风险操�
 
 - PowerShell 引号、`$variable`、嵌套 `-Command`：读取 `references/quoting.md`。
 - UTF-8、中文文件、乱码、BOM、PowerShell stdin 到 Linux shell 的换行问题：读取 `references/encoding.md`。
+- PowerShell here-string / stdin 通过 `ssh` 发送 Linux `sh` / `bash` 脚本、远端 `bash -n` 检查、避免 `bash -lc $cmd` 拆参：读取 `references/ssh-linux.md`。
 - `rg` 搜索、复杂 regex、exit codes `0` / `1` / `2`：读取 `references/rg.md`。
 - PowerShell 管道、控制流语句、对象流、`foreach` / `ForEach-Object` 差异：读取 `references/pipeline.md`。
 - 多步骤脚本、临时 `.ps1`、严格脚本模板：读取 `references/temporary-ps1.md`。
